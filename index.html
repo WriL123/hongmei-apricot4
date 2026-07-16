@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>红梅杏子 — 彭阳自家果园直供</title>
+<style>
+  :root {
+    --red:#b33030; --red-dark:#8b1a1a; --gold:#c7850a; --green:#2d8a4e;
+    --bg:#fdf8f3; --card:#fff; --text:#2c2419; --muted:#8b7e6a;
+    --border:#e5d9c8; --shadow:0 4px 20px rgba(0,0,0,0.07); --radius:12px;
+    --font:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;min-width:320px}
+
+  /* 导航栏 */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 16px;height:54px;display:flex;align-items:center;justify-content:space-between}
+  .nav-brand{font-size:19px;font-weight:800;color:var(--red);display:flex;align-items:center;gap:6px}
+  .nav-links{display:flex;gap:4px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:12px;padding:5px 8px;border-radius:6px;transition:all .2s;white-space:nowrap}
+  .nav-links a:hover{color:var(--red);background:rgba(179,48,48,0.06)}
+
+  /* 通用 */
+  .sec{max-width:960px;margin:0 auto;padding:44px 18px}
+  .sec-title{text-align:center;font-size:25px;font-weight:800;color:var(--red);margin-bottom:6px}
+  .sec-sub{text-align:center;font-size:14px;color:var(--muted);margin-bottom:30px}
+
+  /* Hero */
+  .hero{background:linear-gradient(165deg,#fef5e7 0%,#fef0eb 35%,#fdf8f3 100%);text-align:center;padding:56px 18px 48px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(179,48,48,0.08) 0%,transparent 70%)}
+  .hero::after{content:"";position:absolute;bottom:-60px;left:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(199,133,10,0.07) 0%,transparent 70%)}
+  .hero>*{position:relative;z-index:1}
+  .hero-badge{display:inline-block;background:var(--red);color:#fff;padding:5px 18px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:14px}
+  .hero h1{font-size:clamp(32px,8vw,48px);font-weight:900;color:var(--red);margin-bottom:8px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .slogan{font-size:16px;color:var(--muted);margin-bottom:20px}
+  .hero-tags{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .hero-tag{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+  .btn-hero{display:inline-block;background:var(--red);color:#fff;padding:14px 44px;border-radius:28px;font-size:17px;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:0 4px 20px rgba(179,48,48,0.3);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .btn-hero:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(179,48,48,0.4);animation:none}
+
+  /* 卖点卡片 */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:var(--radius);padding:26px 20px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,0.12)}
+  .card .icon{font-size:40px;margin-bottom:10px;display:block}
+  .card h3{font-size:17px;margin-bottom:6px;color:var(--red)}
+  .card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+  /* 画廊 */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+  .g-item{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#efe8db;cursor:pointer;transition:transform .2s}
+  .g-item:hover{transform:scale(1.03)}
+  .g-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .g-empty{grid-column:1/-1;min-height:140px;border:2px dashed #d5c9b5;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#c0b090;font-size:14px}
+
+  /* 价格表 */
+  .tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);text-align:center;min-width:520px}
+  .tbl thead{background:linear-gradient(135deg,var(--red),#c0392b);color:#fff}
+  .tbl th{padding:12px 14px;font-size:14px;font-weight:700}
+  .tbl td{padding:12px 14px;font-size:14px;border-bottom:1px solid var(--border)}
+  .tbl tbody tr:hover{background:#fef9f3}
+  .tbl .price{color:var(--red);font-size:19px;font-weight:800}
+  .badge{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:700}
+  .badge-hot{background:#fdecea;color:var(--red)}.badge-new{background:#e8f5e9;color:var(--green)}.badge-gift{background:#fef5e7;color:var(--gold)}
+
+  /* 下单按钮 */
+  .order-section{text-align:center;padding:20px 0}
+  .btn-order-big{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 44px;border-radius:16px;border:none;background:linear-gradient(135deg,#e74c3c,#c0392b);color:#fff;font-size:20px;font-weight:900;cursor:pointer;transition:all .25s;letter-spacing:2px;font-family:inherit;text-decoration:none;box-shadow:0 8px 32px rgba(231,76,60,0.35);animation:pulse 2s ease-in-out infinite}
+  .btn-order-big:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 40px rgba(231,76,60,0.5);animation:none}
+  .btn-order-big:disabled{opacity:.6;cursor:not-allowed;animation:none}
+  .btn-order-big .arrow{font-size:26px;transition:transform .2s}
+  .btn-order-big:hover .arrow{transform:translateX(4px)}
+
+  .order-steps{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:24px 0}
+  .order-step{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--muted)}
+  .order-step .num{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+  .order-hint{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+
+  /* 订单表单 */
+  .order-form-wrap{background:var(--card);border-radius:16px;padding:28px 24px;box-shadow:0 6px 30px rgba(0,0,0,0.1);border:2px solid var(--border);max-width:600px;margin:0 auto;text-align:left}
+  .form-row{display:flex;gap:14px;flex-wrap:wrap}
+  .form-row .form-field{flex:1;min-width:160px}
+  .form-field{margin-bottom:16px}
+  .form-field label{display:block;font-weight:700;font-size:13px;margin-bottom:5px;color:var(--text)}
+  .form-field .req{color:var(--red);font-weight:800}
+  .form-field input,.form-field select,.form-field textarea{width:100%;padding:11px 14px;border:2px solid var(--border);border-radius:10px;font-size:15px;font-family:inherit;background:#fefdfb;color:var(--text);transition:border-color .2s}
+  .form-field textarea{resize:vertical;min-height:56px}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(179,48,48,0.07)}
+  .form-field .err-msg{color:#d63031;font-size:12px;margin-top:3px;display:none}
+
+  /* 确认框 */
+  .order-confirm{max-width:600px;margin:0 auto;text-align:center}
+  .confirm-box{background:#f0faf3;border:2px solid var(--green);border-radius:16px;padding:30px 20px;animation:fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .order-summary-box{margin-top:14px}
+  .btn-copy{display:inline-block;padding:12px 28px;border-radius:24px;background:linear-gradient(135deg,#07c160,#06ad56);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;margin-top:8px}
+  .btn-copy:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(7,193,96,0.3)}
+  .btn-copy:active{transform:scale(.96)}
+  .btn-pay-step{display:inline-block;padding:14px 36px;border-radius:24px;background:linear-gradient(135deg,var(--red),#c0392b);color:#fff;font-size:16px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;box-shadow:0 4px 16px rgba(179,48,48,0.28)}
+  .btn-pay-step:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(179,48,48,0.4)}
+  .btn-sms{display:block;width:100%;padding:12px;border-radius:24px;background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;box-shadow:0 4px 12px rgba(243,156,18,0.3)}
+  .btn-sms:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(243,156,18,0.4)}
+
+  /* 支付 */
+  .pay-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:640px;margin:0 auto}
+  .pay-card{background:var(--card);border-radius:var(--radius);padding:28px 22px;text-align:center;box-shadow:var(--shadow);border:2px solid var(--border);transition:transform .2s}
+  .pay-card:hover{transform:translateY(-3px)}
+  .pay-card h4{font-size:18px;margin-bottom:16px}
+  .pay-card .qr-wrap{width:200px;height:200px;margin:0 auto 14px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#fff;position:relative}
+  .pay-card .qr-wrap img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+  .pay-card .qr-wrap .qr-shield{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2}
+  .pay-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+  /* 商家信息 */
+  .contact-box{background:var(--card);border-radius:var(--radius);padding:20px 24px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--border);max-width:400px;margin:20px auto 0}
+  .contact-box p{font-size:14px;color:var(--muted);margin:4px 0}
+
+  /* 灯箱 */
+  .lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:250;justify-content:center;align-items:center;cursor:pointer}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:92%;max-height:88%;border-radius:8px}
+
+  /* 页脚 */
+  .footer{text-align:center;padding:28px 20px;color:#c0b8a8;font-size:12px;border-top:1px solid var(--border);margin-top:10px}
+
+  /* 响应式 */
+  @media(max-width:640px){
+    .sec{padding:32px 14px}.sec-title{font-size:22px}
+    .hero{padding:40px 14px 32px}.hero-tags{gap:12px}
+    .cards{grid-template-columns:1fr 1fr;gap:10px}
+    .card{padding:18px 12px}.card .icon{font-size:32px}.card h3{font-size:15px}
+    .gallery{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+    .btn-order-big{padding:14px 28px;font-size:17px;width:100%}
+    .order-steps{gap:16px}
+    .order-step{font-size:13px}
+    .form-row .form-field{min-width:100%}
+    .order-form-wrap{padding:20px 14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     导航
+     ============================================================ -->
+<nav class="nav">
+  <div class="nav-brand"><span>🍑</span>红梅杏子</div>
+  <div class="nav-links">
+    <a href="#home">首页</a><a href="#gallery">果园</a><a href="#price">价格</a><a href="#order">下单</a><a href="#pay">支付</a>
+  </div>
+</nav>
+
+<!-- ============================================================
+     Hero
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-badge">🏡 彭阳 · 自家果园 · 产地直发</div>
+  <h1>红梅<em>杏子</em></h1>
+  <p class="slogan">果大肉厚 · 酸甜多汁 · 15元/斤 · 全国包邮 · 坏果包赔</p>
+  <div class="hero-tags">
+    <div class="hero-tag"><span style="font-size:22px">🌳</span>十年老树</div>
+    <div class="hero-tag"><span style="font-size:22px">🤲</span>手工采摘</div>
+    <div class="hero-tag"><span style="font-size:22px">📦</span>现摘现发</div>
+    <div class="hero-tag"><span style="font-size:22px">🚚</span>包邮到家</div>
+  </div>
+  <a href="#order" class="btn-hero">🛒 立即下单</a>
+</section>
+
+<!-- ============================================================
+     卖点
+     ============================================================ -->
+<section class="sec" id="about">
+  <h2 class="sec-title">🍑 彭阳的红梅杏子</h2>
+  <p class="sec-sub">十年老树自然挂果，每一颗都饱含阳光的味道</p>
+  <div class="cards">
+    <div class="card"><span class="icon">🌳</span><h3>老树挂果</h3><p>树龄超十年，根系深扎彭阳，风味浓郁香甜。</p></div>
+    <div class="card"><span class="icon">☀️</span><h3>高原日照</h3><p>年日照超2600小时，昼夜温差大，糖分积累充足。</p></div>
+    <div class="card"><span class="icon">💧</span><h3>山泉灌溉</h3><p>山间泉水自然灌溉，水质纯净，每一口都是自然味道。</p></div>
+    <div class="card"><span class="icon">🤲</span><h3>手工精选</h3><p>清晨采摘，逐颗筛选，只留果形端正、色泽红润的一级果。</p></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     果园实拍
+     ============================================================ -->
+<section class="sec" id="gallery">
+  <h2 class="sec-title">📸 果园采摘实拍</h2>
+  <p class="sec-sub">真实记录果园日常 · 点击图片放大查看</p>
+  <div class="gallery" id="galleryGrid">
+    <!--
+    ================================================================
+    🖼 如何添加果园照片：
+       把照片放到 gallery/ 文件夹里，命名为 1.jpg, 2.jpg, 3.jpg …
+       支持 jpg、png、webp 格式。照片会自动显示在这里。
+    ================================================================ -->
+  </div>
+</section>
+
+<!-- ============================================================
+     价格 + 下单
+     ============================================================ -->
+<section class="sec" id="price">
+  <h2 class="sec-title">💰 规格与售价</h2>
+  <p class="sec-sub">15 元/斤 · 全国包邮 · 坏果包赔</p>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>规格</th><th>重量</th><th>包装方式</th><th>售价</th><th>运费</th><th>推荐</th></tr></thead>
+      <tbody>
+        <tr><td><b>精美装</b></td><td>5 斤</td><td>精美礼盒+保鲜膜</td><td><span class="price">¥75</span></td><td style="color:var(--green);font-weight:700">包邮</td><td><span class="badge badge-hot">🔥 热销</span></td></tr>
+        <tr><td><b>精美装</b></td><td>10 斤</td><td>精美礼盒+保鲜膜</td><td><span class="price">¥150</span></td><td style="color:var(--green);font-weight:700">包邮</td><td><span class="badge badge-gift">送礼首选</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ====== 下单表单 ====== -->
+  <div id="order" style="margin-top:28px">
+    <h2 class="sec-title">📋 填写订单</h2>
+    <p class="sec-sub">填写信息后提交，复制订单发送给商家并支付</p>
+
+    <div class="order-steps">
+      <div class="order-step"><span class="num">1</span>填写信息</div>
+      <div class="order-step"><span class="num">2</span>复制订单发商家</div>
+      <div class="order-step"><span class="num">3</span>扫码支付</div>
+      <div class="order-step"><span class="num">4</span>等待发货</div>
+    </div>
+
+    <div class="order-form-wrap" id="orderFormWrap">
+      <form id="orderForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-field">
+            <label>姓名 <span class="req">*</span></label>
+            <input type="text" id="custName" placeholder="您的真实姓名" required autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label>手机号 <span class="req">*</span></label>
+            <input type="tel" id="custPhone" placeholder="11位手机号码" required maxlength="11" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>购买规格 <span class="req">*</span></label>
+            <select id="custSpec" required>
+              <option value="">请选择规格</option>
+              <option value="5斤精美装 ¥75">5斤 精美装 — ¥75 包邮</option>
+              <option value="10斤精美装 ¥150">10斤 精美装 — ¥150 包邮</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>收货地址 <span class="req">*</span></label>
+          <input type="text" id="custAddress" placeholder="省/市/区 + 详细地址" required autocomplete="street-address">
+        </div>
+        <div class="form-field">
+          <label>备注（选填）</label>
+          <textarea id="custNote" rows="2" placeholder="如有特殊要求请在此备注"></textarea>
+        </div>
+        <button type="button" class="btn-order-big" id="btnSubmit" onclick="handleSubmit()">
+          🛒 提交订单，去支付 <span class="arrow">→</span>
+        </button>
+      </form>
+      <p class="order-hint">💡 提交后复制订单发送给商家，然后扫码支付</p>
+    </div>
+
+    <!-- 提交后 -->
+    <div class="order-confirm" id="orderConfirm" style="display:none">
+      <div class="confirm-box">
+        <div style="font-size:40px;margin-bottom:8px">✅</div>
+        <h3 style="color:var(--green);margin-bottom:12px">订单提交成功！</h3>
+        <p style="color:var(--red);font-weight:700;font-size:16px">💰 应付：<span id="confirmAmount">—</span></p>
+
+        <div style="background:#ffe0e0;padding:14px;border-radius:10px;margin-top:14px;border:2px solid var(--red)">
+          <p style="color:var(--red);font-weight:700;font-size:14px">⚠ 重要提醒</p>
+          <p style="color:var(--text);font-size:13px;line-height:1.8">
+            请<b>添加商家微信</b>发送订单信息<br>
+            否则商家看不到您的订单，<b>无法发货！</b>
+          </p>
+          <div style="width:130px;height:130px;margin:8px auto 0;border-radius:8px;overflow:hidden;border:2px solid var(--red)">
+            <img src="wechat-contact.png" alt="微信名片" style="width:100%;height:100%;object-fit:contain">
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px">
+            👆 扫一扫加微信发订单
+          </p>
+          <p style="font-size:12px;color:var(--muted)">
+            微信：<b>cvbnmplm1234</b> &nbsp;|&nbsp; 手机：<b>15709643277</b>
+          </p>
+        </div>
+
+        <div style="margin-top:16px">
+          <button class="btn-copy" onclick="copyOrder()" style="display:block;width:100%">
+            📱 复制订单信息，微信发给商家
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:20px;font-size:14px;font-weight:700;color:var(--red)">
+    🍑 15元/斤 · 全国包邮 · 产地直发 · 坏果包赔
+  </p>
+</section>
+
+<!-- ============================================================
+     支付
+     ============================================================ -->
+<section class="sec" id="pay" style="display:none">
+  <h2 class="sec-title">💳 扫码支付</h2>
+  <p class="sec-sub">请扫码支付，支付时备注姓名+手机号</p>
+
+  <div style="background:#fff3cd;border:2px solid #ffc107;border-radius:10px;padding:12px 16px;text-align:center;max-width:500px;margin:0 auto 20px">
+    <p style="color:#856404;font-weight:700;font-size:15px;margin:0">
+      ⚠ 如忘记备注手机号，请将<b>支付成功截图</b>发到微信
+    </p>
+    <p style="color:#856404;font-weight:800;font-size:16px;margin:4px 0 0">
+      cvbnmplm1234
+    </p>
+  </div>
+
+  <div class="pay-cards">
+    <!-- 微信 -->
+    <div class="pay-card">
+      <h4>💚 微信支付</h4>
+      <div class="qr-wrap">
+        <!--
+        ============================================================
+        ⚠ 替换微信收款码：把二维码图片命名为 qr-wechat.jpg
+           放在和 index.html 同一个文件夹里
+        ============================================================ -->
+        <img src="qr-wechat.jpg" alt="微信收款码" draggable="false"
+             onerror="this.parentElement.innerHTML='<span style=color:#c0b090;font-size:13px>收款码准备中…</span>'">
+        <div class="qr-shield"></div>
+      </div>
+      <p>打开微信扫一扫<br>向商家付款</p>
+    </div>
+    <!-- 支付宝 -->
+    <div class="pay-card">
+      <h4>💙 支付宝</h4>
+      <div class="qr-wrap">
+        <!--
+        ============================================================
+        ⚠ 替换支付宝收款码：把二维码图片命名为 qr-alipay.jpg
+           放在和 index.html 同一个文件夹里
+        ============================================================ -->
+        <img src="qr-alipay.jpg" alt="支付宝收款码" draggable="false"
+             onerror="this.parentElement.innerHTML='<span style=color:#c0b090;font-size:13px>收款码准备中…</span>'">
+        <div class="qr-shield"></div>
+      </div>
+      <p>打开支付宝扫一扫<br>向商家付款</p>
+    </div>
+  </div>
+
+  <p style="text-align:center;font-size:14px;color:var(--muted);margin-top:20px">
+    💡 支付时请备注<b>您的手机号</b>，方便核对订单
+  </p>
+</section>
+
+<!-- ============================================================
+     联系方式（始终可见）
+     ============================================================ -->
+<section class="sec" id="contact">
+  <div class="contact-box">
+    <p style="font-weight:700;color:var(--red);margin-bottom:8px;">📞 如有疑问请联系商家</p>
+    <p>微信号: <b>cvbnmplm1234</b></p>
+    <p>手机号: <b>15709643277</b></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     页脚
+     ============================================================ -->
+<footer class="footer">
+  <p>🍑 红梅杏子 · 彭阳自家果园直供 &nbsp;|&nbsp; 15元/斤 · 全国包邮 · 坏果包赔</p>
+</footer>
+
+<!-- ============================================================
+     灯箱
+     ============================================================ -->
+<div class="lightbox" id="lightbox"><img src="" alt="预览" id="lightboxImg"></div>
+
+<!-- ============================================================
+     JavaScript（仅画廊和灯箱）
+     ============================================================ -->
+<script>
+// ==================== 画廊 ====================
+const GALLERY_IMAGES = [
+  "gallery/1.jpg","gallery/2.jpg","gallery/3.jpg","gallery/4.jpg",
+];
+
+function renderGallery() {
+  const grid = document.getElementById("galleryGrid");
+  if (GALLERY_IMAGES.length === 0) {
+    grid.innerHTML = '<div class="g-empty">📷 暂无果园照片，即将更新…</div>';
+    return;
+  }
+  grid.innerHTML = GALLERY_IMAGES.map((src, i) => `
+    <div class="g-item">
+      <img src="${src}" alt="果园照片 ${i+1}" loading="lazy"
+           onerror="this.parentElement.style.display='none'"
+           onclick="openLightbox('${src}')">
+    </div>`).join("");
+  // 全部加载失败才显示空状态
+  setTimeout(() => {
+    const items = grid.querySelectorAll(".g-item");
+    const allHidden = [...items].every(el => el.style.display === "none");
+    if (allHidden && GALLERY_IMAGES.length > 0) {
+      grid.innerHTML = '<div class="g-empty">📷 暂无果园照片，即将更新…</div>';
+    }
+  }, 3000);
+}
+
+// ==================== 灯箱 ====================
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightbox").classList.add("show");
+}
+document.getElementById("lightbox").addEventListener("click", function() {
+  this.classList.remove("show");
+});
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") document.getElementById("lightbox").classList.remove("show");
+});
+
+// ==================== 下单表单 ====================
+let orderText = "";
+
+function handleSubmit() {
+  var name = document.getElementById("custName").value.trim();
+  var phone = document.getElementById("custPhone").value.trim();
+  var spec = document.getElementById("custSpec").value;
+  var address = document.getElementById("custAddress").value.trim();
+  var note = document.getElementById("custNote").value.trim();
+
+  if (!name) { alert("请填写姓名"); return; }
+  if (!/^1[3-9]\d{9}$/.test(phone)) { alert("请填写正确的11位手机号"); return; }
+  if (!spec) { alert("请选择购买规格"); return; }
+  if (!address) { alert("请填写收货地址"); return; }
+
+  var amount = "联系商家确认";
+  if (spec.indexOf("5斤") >= 0) amount = "¥75";
+  else if (spec.indexOf("10斤") >= 0) amount = "¥150";
+
+  orderText = "【红梅杏子订单】\n姓名：" + name + "\n电话：" + phone + "\n规格：" + spec + "\n地址：" + address + (note ? "\n备注：" + note : "");
+
+  document.getElementById("confirmAmount").textContent = amount;
+  document.getElementById("orderFormWrap").style.display = "none";
+  document.getElementById("orderConfirm").style.display = "";
+  document.getElementById("pay").style.display = "";
+
+  document.getElementById("orderConfirm").scrollIntoView({ behavior: "smooth" });
+}
+
+function copyOrder() {
+  navigator.clipboard.writeText(orderText).then(() => {
+    const btn = document.getElementById("btnCopy");
+    btn.textContent = "✅ 已复制！去微信粘贴发送";
+    btn.style.background = "linear-gradient(135deg,#888,#666)";
+    setTimeout(() => {
+      btn.textContent = "📱 复制订单并发送给商家微信";
+      btn.style.background = "linear-gradient(135deg,#07c160,#06ad56)";
+    }, 3000);
+  }).catch(() => {
+    // 降级方案：选中文本让用户手动复制
+    const pre = document.getElementById("orderSummary");
+    const range = document.createRange();
+    range.selectNode(pre);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    alert("请手动复制订单信息（Ctrl+C），然后发给商家微信 cvbnmplm1234");
+  });
+}
+
+// ==================== 初始化 ====================
+renderGallery();
+
+// ==================== 初始化 ====================
+renderGallery();
+</script>
+</body>
+</html>
